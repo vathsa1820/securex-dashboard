@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SecureX JARVIS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>⚡ JARVIS</h2>
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('analyzer')">Analyzer</button>
+        <button onclick="showSection('logs')">Logs</button>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div class="hud">
+
+            <!-- DASHBOARD -->
+            <div id="dashboard" class="section active">
+                <h2>System Overview</h2>
+
+                <div class="grid">
+
+                    <div class="panel">
+                        <h3>Strength</h3>
+                        <p id="strength"></p>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Entropy</h3>
+                        <p id="entropy"></p>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Crack Time</h3>
+                        <p id="crack-time"></p>
+                    </div>
+
+                    <div class="panel">
+                        <canvas id="threatMeter" width="220" height="140"></canvas>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ANALYZER -->
+            <div id="analyzer" class="section">
+                <h2>Password Analyzer</h2>
+
+                <input type="password" id="password">
+                <button onclick="analyzePassword()">SCAN</button>
+
+                <div class="scan-bar">
+                    <div id="scan-fill"></div>
+                </div>
+
+                <div class="terminal" id="terminal"></div>
+            </div>
+
+            <!-- LOGS -->
+            <div id="logs" class="section">
+                <ul id="log-list"></ul>
+            </div>
+
+            <div class="jarvis-controls">
+    <button onclick="startListening()">🎙 Speak</button>
+    <button onclick="speakStatus()">🔊 Status</button>
+</div>
+
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
